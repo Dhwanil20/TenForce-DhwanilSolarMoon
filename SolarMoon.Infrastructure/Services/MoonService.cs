@@ -1,0 +1,53 @@
+﻿using Newtonsoft.Json;
+using SolarMoon.Domain.Constants;
+using SolarMoon.Domain.Interface;
+using SolarMoon.Domain.JsonConversion;
+using SolarMoon.Domain.Models;
+using SolarMoon.Domain.Models.DTOModels;
+using SolarMoon.Infrastructure.Utilities;
+using System.Collections.ObjectModel;
+
+namespace SolarMoon.Infrastructure.Services
+{
+    /// <inheritdoc />
+    public class MoonService : IMoonService
+    {
+        private readonly HttpClientService _httpClientService;
+
+
+        public MoonService(HttpClientService httpClientService)
+        {
+            _httpClientService = httpClientService;
+        }
+
+
+        public async Task<IEnumerable<Moon>> GetAllMoonsAsync()
+        {
+            var response = await _httpClientService.Client
+               .GetAsync(UriPath.GetAllMoonsWithMassQueryParameters);
+
+            //If the status code isn't 200-299, then the function returns an empty collection.
+            if (!response.IsSuccessStatusCode)
+            {
+                Logger.Instance.Warn($"{LoggerMessage.GetRequestFailed}{response.StatusCode}");
+                return new Collection<Moon>();
+            }
+
+            var content = await response.Content.ReadAsStringAsync();
+
+            //The JSON converter uses DTO's, that can be found in the DataTransferObjects folder, to deserialize the response content.
+            var allMoons = new Collection<Moon>();
+            var results = JsonConvert.DeserializeObject<JsonResult<MoonDto>>(content);
+
+            //The JSON converter can return a null object. 
+            if (results == null) return new Collection<Moon>();
+
+            foreach (MoonDto moonDto in results.Bodies)
+            {
+                allMoons.Add(new Moon(moonDto));
+            }
+
+            return allMoons;
+        }
+    }
+}
