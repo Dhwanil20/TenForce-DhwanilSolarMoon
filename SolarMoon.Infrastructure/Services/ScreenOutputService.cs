@@ -41,10 +41,10 @@ namespace SolarMoon.Infrastructure.Services
 
             //The column sizes and labels for the moons are configured here.
             //The second moon's column needs the 2 extra '-' characters so that it's aligned with the planet's column.
-            var columnSizesForMoons = new[] { 20, 70 + 2 };
+            var columnSizesForMoons = new[] { 20, 70 + 2, 20 };
             var columnLabelsForMoons = new[]
             {
-                OutputString.MoonNumber, OutputString.MoonId
+                OutputString.MoonNumber, OutputString.MoonId, OutputString.AvgTemp
             };
 
             //The for loop creates the correct output.
@@ -76,7 +76,8 @@ namespace SolarMoon.Infrastructure.Services
                     ConsoleWriter.CreateText(
                         new[]
                         {
-                            l.ToString(), CultureInfoUtility.TextInfo.ToTitleCase(planets[i].Moons.ElementAt(k).Id)
+                            l.ToString(), CultureInfoUtility.TextInfo.ToTitleCase(planets[i].Moons.ElementAt(k).Id),
+                        Convert.ToDouble(planets[i].avgTemp - 273.5).ToString()
                         },
                         columnSizesForMoons);
                 }
@@ -109,10 +110,10 @@ namespace SolarMoon.Infrastructure.Services
                 return;
             }
 
-            var columnSizesForMoons = new[] { 20, 20, 30, 20 };
+            var columnSizesForMoons = new[] { 20, 20, 30, 20, 20 };
             var columnLabelsForMoons = new[]
             {
-                OutputString.MoonNumber, OutputString.MoonId, OutputString.MoonMassExponent, OutputString.MoonMassValue
+                OutputString.MoonNumber, OutputString.MoonId, OutputString.MoonMassExponent, OutputString.MoonMassValue, OutputString.AvgTemp
             };
 
             ConsoleWriter.CreateHeader(columnLabelsForMoons, columnSizesForMoons);
@@ -123,7 +124,7 @@ namespace SolarMoon.Infrastructure.Services
                     new[]
                     {
                         j.ToString(), CultureInfoUtility.TextInfo.ToTitleCase(moons[i].Id),
-                        moons[i].MassExponent.ToString(), moons[i].MassValue.ToString()
+                        moons[i].MassExponent.ToString(), moons[i].MassValue.ToString(), moons[i].avgTemp.ToString()
                     },
                     columnSizesForMoons);
             }
@@ -152,10 +153,10 @@ namespace SolarMoon.Infrastructure.Services
                 return;
             }
 
-            var columnSizes = new[] { 20, 30 };
+            var columnSizes = new[] { 20, 30, 20 };
             var columnLabels = new[]
             {
-                OutputString.PlanetId, OutputString.PlanetMoonAverageGravity
+                OutputString.PlanetId, OutputString.PlanetMoonAverageGravity, OutputString.AvgTemp
             };
 
 
@@ -165,7 +166,7 @@ namespace SolarMoon.Infrastructure.Services
             {
                 if (planet.HasMoons())
                 {
-                    ConsoleWriter.CreateText(new string[] { $"{planet.Id}", $"{planet.AverageMoonGravity}" }, columnSizes);
+                    ConsoleWriter.CreateText(new string[] { $"{planet.Id}", $"{planet.AverageMoonGravity}", $"{planet.avgTemp}" }, columnSizes);
                 }
                 else
                 {

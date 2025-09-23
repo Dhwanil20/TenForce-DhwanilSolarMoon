@@ -5,5 +5,6 @@
         public string Id { get; set; }
         public float SemiMajorAxis { get; set; }
         public ICollection<MoonDto> Moons { get; set; }
+        public int avgTemp { get; set; }
     }
 }

@@ -5,14 +5,14 @@
         public const string BaseUri = "https://api.le-systeme-solaire.net";
         private const string BodiesUri = "/rest/bodies";
 
-        public const string GetAllPlanetsWithMoonsQueryParameters =
-            BodiesUri + "?data=id,semiMajorAxis,moons,moon,rel&filter[]=isPlanet,neq,false";
+        public const string GetAllPlanetsWithMoonsQueryParameters = 
+            BodiesUri + "?data=id,semiMajorAxis,moons,moon,avgTemp,rel&filter[]=isPlanet,neq,false";
 
         public const string GetAllMoonsWithMassQueryParameters = BodiesUri +
-                                               "?data=id,mass,massValue,massExponent,massValue&filter[]=aroundPlanet,gt,null";
+                                               "?data=id,mass,avgTemp,massValue,massExponent,massValue&filter[]=aroundPlanet,gt,null";
 
         public const string GetMoonByIdQueryParameters = BodiesUri + "/";
-        public const string APIKey = "f09a0efb-3ea8-4eda-9529-91eb812f8ee7";
+        public const string APIKey = "1c25abac-2b13-40cb-8766-6ce7cdf03c09";
 
         //public const string BaseUri = "https://api.le-systeme-solaire.net";
         //private const string BodiesUri = "/rest/bodies";
